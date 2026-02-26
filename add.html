@@ -1,0 +1,71 @@
+{% extends "layout_base.html" %}
+{% set page = "add" %}
+{% block content %}
+
+<h1 style="color:#1c3b6d; font-size:32px; font-weight:700;">Добавление записи</h1>
+
+<div style="
+    width:480px;
+    margin:40px auto;
+    padding:30px;
+    background:white;
+    border-radius:14px;
+    box-shadow:0 4px 18px rgba(0,0,0,0.1);
+">
+
+    <form method="post">
+
+        <label>Дата:</label>
+        <input type="date" name="date" required style="width:95%; padding:12px; margin-bottom:12px; border-radius:8px; border:1px solid #cdd7e3;">
+
+        <label>День недели:</label>
+        <input type="text" name="weekday" required placeholder="Например: Понедельник" style="width:95%; padding:12px; margin-bottom:12px; border-radius:8px; border:1px solid #cdd7e3;">
+
+        <label>Смена:</label>
+        <input type="text" name="shift" required placeholder="1 или 2" style="width:95%; padding:12px; margin-bottom:12px; border-radius:8px; border:1px solid #cdd7e3;">
+
+        <label>Время с:</label>
+        <input type="time" name="time_from" required style="width:95%; padding:12px; margin-bottom:12px; border-radius:8px; border:1px solid #cdd7e3;">
+
+        <label>Время до:</label>
+        <input type="time" name="time_to" required style="width:95%; padding:12px; margin-bottom:12px; border-radius:8px; border:1px solid #cdd7e3;">
+
+        <label>Цель использования:</label>
+        <input type="text" name="purpose" required placeholder="Например: Кружок по робототехнике" style="width:95%; padding:12px; margin-bottom:12px; border-radius:8px; border:1px solid #cdd7e3;">
+
+        <label>Бронирует:</label>
+        <input type="text" name="booked_by"
+               value="{{ user }}"
+               oninput="this.setAttribute('value', this.value)"
+               required
+               style="width:95%; padding:12px; margin-bottom:12px; border-radius:8px; border:1px solid #cdd7e3;">
+
+        <label>Важность мероприятия:</label>
+        <select name="level" required style="width:100%; padding:12px; margin-bottom:20px; border-radius:8px; border:1px solid #cdd7e3;">
+            <option value="Классное">Классное</option>
+            <option value="Школьное">Школьное</option>
+            <option value="Административное">Административное</option>
+        </select>
+
+        <button type="submit" style="
+            width:100%;
+            padding:14px;
+            background:#1c4c94;
+            color:white;
+            border:none;
+            border-radius:8px;
+            font-size:18px;
+            cursor:pointer;
+        ">Сохранить</button>
+
+        {% if error %}
+        <div style="color:#c91818; margin-top:12px; text-align:center;">
+            {{ error }}
+        </div>
+        {% endif %}
+
+    </form>
+
+</div>
+
+{% endblock %}

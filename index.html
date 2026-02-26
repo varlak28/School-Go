@@ -1,0 +1,40 @@
+{% extends "layout_base.html" %}
+{% set page = "main" %}
+{% block content %}
+<h1 style="color:#1c3b6d; font-size:32px; font-weight:700;">Расписание бронирования Co-working</h1>
+
+<table>
+    <tr>
+        <th>Дата</th>
+        <th>День недели</th>
+        <th>Время</th>
+        <th>Цель</th>
+        <th>Забронировал</th>
+        <th>Важность</th>
+        <th></th>
+    </tr>
+
+    {% for r in records %}
+    <tr>
+        <td>{{ r["Дата"] }}</td>
+        <td>{{ r["День недели"] }}</td>
+        <td>{{ r["Время с"] }} - {{ r["Время до"] }}</td>
+        <td>{{ r["Цель"] }}</td>
+        <td>{{ r["Забронировал"] }}</td>
+        <td>
+            {% if r["Уровень"] == "Административное" %}
+            <div class="tag-admin">Административное</div>
+            {% elif r["Уровень"] == "Школьное" %}
+            <div class="tag-school">Школьное</div>
+            {% else %}
+            <div class="tag-class">Классное</div>
+            {% endif %}
+        </td>
+        <td>
+            <a href="/delete/{{ loop.index0 }}" style="color:red; font-weight:700; font-size:17px;">Delete</a>
+        </td>
+    </tr>
+    {% endfor %}
+</table>
+
+{% endblock %}

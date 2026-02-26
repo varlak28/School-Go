@@ -1,0 +1,37 @@
+{% extends "layout_base.html" %}
+{% set page = "history" %}
+{% block content %}
+<h2>История записей</h2>
+
+<table class="schedule-table">
+    <thead>
+    <tr>
+        <th>Дата</th>
+        <th>День недели</th>
+        <th>Смена</th>
+        <th>С</th>
+        <th>До</th>
+        <th>Учитель</th>
+        <th>Цель</th>
+        <th>Уровень</th>
+    </tr>
+    </thead>
+
+    <tbody>
+    {% for row in records %}
+    <tr>
+        <td>{{ row["Дата"] }}</td>
+        <td>{{ row["День недели"] }}</td>
+        <td>{{ row["Смена"] }}</td>
+        <td>{{ row["Время с"] }}</td>
+        <td>{{ row["Время до"] }}</td>
+        <td>{{ row["Забронировал"] }}</td>
+        <td>{{ row["Цель"] }}</td>
+        <td>{{ row["Уровень"] }}</td>
+    </tr>
+    {% endfor %}
+    </tbody>
+</table>
+
+{% endblock %}
+

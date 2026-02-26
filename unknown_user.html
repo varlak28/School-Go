@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>SchoolGo - Неизвестный пользователь</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f1f4f9;
+        }
+
+        /* Фиксированная шапка */
+        .header {
+            position:fixed;
+            top:0; left:0; width:100%;
+            background: linear-gradient(90deg, #1c4c94, #0e2e5a);
+            color:white;
+            padding:15px 40px;
+            display:flex;
+            justify-content:space-between;
+            align-items:center;
+            z-index:50;
+        }
+        .header-left {
+            display:flex;
+            align-items:center;
+            gap:15px;
+        }
+        .header-left img { height:58px; }
+
+        .header-title { font-size:26px; font-weight:600; margin:0; }
+        .header-subtitle { font-size:15px; opacity:0.9; margin-top:-4px; }
+
+
+        /* Контейнер контента */
+        .content {
+            margin-top: 140px;
+            display: flex;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        /* Блок ошибки */
+        .card {
+            background: white;
+            padding: 30px;
+            width: 480px;
+            border-radius: 14px;
+            box-shadow: 0 4px 18px rgba(0,0,0,0.12);
+        }
+
+        .card h1 {
+            font-size: 28px;
+            margin-bottom: 10px;
+            color: #1c3b6d;
+        }
+
+        .card p {
+            font-size: 16px;
+            color: #333;
+            margin-top: 10px;
+            line-height: 1.5;
+        }
+
+        .username-box {
+            margin-top: 15px;
+            background: #eef3ff;
+            padding: 12px;
+            border-radius: 10px;
+            color: #1a3a77;
+            font-size: 17px;
+            border-left: 5px solid #1c3b6d;
+        }
+
+        /* Кнопка */
+        .btn {
+            display: block;
+            margin-top: 25px;
+            width: 95%;
+            padding: 14px;
+            text-align: center;
+            background: #1c4c94;
+            color: white;
+            font-size: 17px;
+            border-radius: 10px;
+            text-decoration: none;
+        }
+
+        .btn:hover {
+            background: #153a73;
+        }
+
+        /* Футер */
+        .footer {
+            background: #1c3b6d;
+            color: white;
+            text-align: center;
+            padding: 14px;
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            font-size: 14px;
+            box-shadow: 0 -2px 6px rgba(0,0,0,0.2);
+        }
+
+    </style>
+</head>
+
+<body>
+<div class="header">
+        <div class="header-left">
+            <img src="{{ url_for('static', filename='photo_2026-01-08_13-57-20.png') }}">
+            <div>
+                <div class="header-title">School-Go</div>
+                <div class="header-subtitle">Сервис для записи в Co-working</div>
+            </div>
+        </div>
+</div>
+
+<div class="content">
+    <div class="card">
+        <h1>Пользователь не найден</h1>
+
+        <p>Система определила, что в Windows выполнен вход под учетной записью:</p>
+
+        <div class="username-box">
+            {{ username }}
+        </div>
+
+        <p>Эта учетная запись отсутствует в базе данных пользователей сервиса.
+           Для получения доступа необходимо сообщить администрации школы о необходимости
+           добавления этого пользователя в систему School-Go.</p>
+
+        <a class="btn" href="/login">Повторить попытку</a>
+    </div>
+</div>
+
+<div class="footer">
+    Муниципальное автономное образовательное учреждение - Средняя общая школа №216
+</div>
+
+</body>
+</html>
